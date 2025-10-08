@@ -10,7 +10,6 @@ namespace GymSystemG02DAL.Entities
     {
         public string CategoryName { get; set; } = null!;
         #region 1:m session
-
         public ICollection<Session> Sessions { get; set; }
         #endregion
     }
