@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace GymSystemG02DAL.Entities
 {
-    internal class Member : GymUser
+    public class Member : GymUser
     {
         //because exit created at in base entity  and member inherit from gym user
         //and gym user inherit from nase entity in confiqure change collumname into ioin data
