@@ -1,4 +1,6 @@
+using GymSystemG02BLL;
 using GymSystemG02DAL.Data.Contexts;
+using GymSystemG02DAL.Data.DataSeed;
 using GymSystemG02DAL.Repositories.Classes;
 using GymSystemG02DAL.Repositories.Interfaces;
 using Microsoft.AspNetCore.Connections;
@@ -16,7 +18,7 @@ namespace GymSystemG02PL
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
-            var app = builder.Build();
+          
             #region Dependency injection 
             builder.Services.AddDbContext<GymuUserDbcontext>(Options => {
                 //Options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
@@ -27,9 +29,19 @@ namespace GymSystemG02PL
             #endregion
             builder.Services.AddScoped(typeof(IGenericRepository<>),typeof(GenericRepository<>));
             builder.Services.AddScoped(typeof(IPlanRepository),typeof(PlanRepository));
+            builder.Services.AddScoped<IUnitWork,UnitOfWork>();
+            builder.Services.AddScoped<ISessionRepository, SessionRepository>();
+            builder.Services.AddAutoMapper(x => x.AddProfile(new MappingProfiles()));
+            var app = builder.Build();
+            #region Data Seeddd
+            var scope = app.Services.CreateScope();
+            var dbcontext = scope.ServiceProvider.GetRequiredService<GymuUserDbcontext>();
+            var PendingMigrations = dbcontext.Database.GetPendingMigrations();
+            if (PendingMigrations?.Any() ?? false)
+                dbcontext.Database.Migrate();
+            GymDbcontextSeeding.seedData(dbcontext);
 
-           
-
+            #endregion
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {

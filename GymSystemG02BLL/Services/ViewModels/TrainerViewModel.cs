@@ -14,10 +14,14 @@ namespace GymSystemG02BLL.Services.ViewModels
         public string Name { get; set; } = null!;
         public string Email { get; set; } = null!;
         public string Phone { get; set; } = null!; 
-        public Specialites Specialites { get; set; }
+        public string Specialites { get; set; }
         public DateOnly DateOfBirth { get; set; }
 
         public string Address { get; set; } = null!;
 
+        public static implicit operator TrainerViewModel(TrainerViewModel v)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

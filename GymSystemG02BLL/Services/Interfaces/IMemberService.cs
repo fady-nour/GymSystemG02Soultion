@@ -17,12 +17,6 @@ namespace GymSystemG02BLL.Services.Interfaces
         MemberToUpdateViewModel GetMemberToUpdate(int MemberId);
         bool UpdateMember(int MemberId, MemberToUpdateViewModel updateMember);
         bool DeleteMember(int MemberId);
-        IEnumerable<TrainerViewModel> GetAllTrainers();
-        bool CreateTrainer(CreateTrainerViewModel createdTrainer);
-
-        TrainerViewModel GetTrainerDetails(int Id);
-        TrainerToUpdateViewModel GetTrainerToUpdate(int TrainerId);
-        bool UpdateTrainer(int TrainerId, TrainerToUpdateViewModel updatTrainer);
-        bool DeleteTrainer(int TrainerId);
+     
     }
 }

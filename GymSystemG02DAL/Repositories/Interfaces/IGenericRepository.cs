@@ -12,9 +12,9 @@ namespace GymSystemG02DAL.Repositories.Interfaces
         IEnumerable<TEntity> GetAll(Func<TEntity,bool>? condition=null);
 
         TEntity? GetById(int Id);
-        int Delete(TEntity entity);
-        int update(TEntity entity);
-        int Add(TEntity entity);
+        void Delete(TEntity entity);
+        void  update(TEntity entity);
+        void Add(TEntity entity);
 
     }
 }

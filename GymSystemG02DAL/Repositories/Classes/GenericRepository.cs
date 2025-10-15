@@ -17,16 +17,16 @@ namespace GymSystemG02DAL.Repositories.Classes
         {
             _dbcontext = dbcontext;
         }
-        public int Add(TEntity entity)
+        public void Add(TEntity entity)
         {
             _dbcontext.Set<TEntity>().Add(entity);
-            return _dbcontext.SaveChanges();
+
         }
 
-        public int Delete(TEntity entity)
+        public void Delete(TEntity entity)
         {
             _dbcontext.Set<TEntity>().Remove(entity);
-            return _dbcontext.SaveChanges();
+        
         }
         public IEnumerable<TEntity> GetAll(Func<TEntity, bool>? condition = null)
         {
@@ -41,10 +41,10 @@ namespace GymSystemG02DAL.Repositories.Classes
             return _dbcontext.Set<TEntity>().Find(Id);
         }
 
-        public int update(TEntity entity)
+        public void update(TEntity entity)
         {
             _dbcontext.Set<TEntity>().Update(entity);
-            return _dbcontext.SaveChanges();
+           
         }
     }
 }
