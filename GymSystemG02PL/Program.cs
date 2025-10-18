@@ -1,3 +1,10 @@
+using GymSystemG02DAL.Data.Contexts;
+using GymSystemG02DAL.Repositories.Classes;
+using GymSystemG02DAL.Repositories.Interfaces;
+using Microsoft.AspNetCore.Connections;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+
 namespace GymSystemG02PL
 {
     public class Program
@@ -10,6 +17,18 @@ namespace GymSystemG02PL
             builder.Services.AddControllersWithViews();
 
             var app = builder.Build();
+            #region Dependency injection 
+            builder.Services.AddDbContext<GymuUserDbcontext>(Options => {
+                //Options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+                Options.UseSqlServer(builder.Configuration.GetSection("ConectionStrings")["DefaultConnection"]);
+ 
+            });
+
+            #endregion
+            builder.Services.AddScoped(typeof(IGenericRepository<>),typeof(GenericRepository<>));
+            builder.Services.AddScoped(typeof(IPlanRepository),typeof(PlanRepository));
+
+           
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
