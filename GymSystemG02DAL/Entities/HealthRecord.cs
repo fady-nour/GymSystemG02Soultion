@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace GymSystemG02DAL.Entities
 {
-    internal class HealthRecord :BaseEntity
+    public class HealthRecord :BaseEntity
     {
         public decimal Hight { get; set; }
         public decimal Weight { get; set; }

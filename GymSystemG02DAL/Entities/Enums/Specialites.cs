@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace GymSystemG02DAL.Entities.Enums
 {
-    internal enum Specialites
+    public enum Specialites
     {
         GeneralFitness=1,
         Yoga,

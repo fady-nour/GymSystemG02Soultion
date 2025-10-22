@@ -1,3 +1,14 @@
+using GymSystemG02BLL;
+using GymSystemG02BLL.Services.Classes;
+using GymSystemG02BLL.Services.Interfaces;
+using GymSystemG02DAL.Data.Contexts;
+using GymSystemG02DAL.Data.DataSeed;
+using GymSystemG02DAL.Repositories.Classes;
+using GymSystemG02DAL.Repositories.Interfaces;
+using Microsoft.AspNetCore.Connections;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+
 namespace GymSystemG02PL
 {
     public class Program
@@ -9,8 +20,32 @@ namespace GymSystemG02PL
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
-            var app = builder.Build();
+          
+            #region Dependency injection 
+            builder.Services.AddDbContext<GymuUserDbcontext>(Options => {
+                //Options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+                Options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"]);
+ 
+            });
 
+            #endregion
+            builder.Services.AddScoped(typeof(IGenericRepository<>),typeof(GenericRepository<>));
+            builder.Services.AddScoped(typeof(IPlanRepository),typeof(PlanRepository));
+            builder.Services.AddScoped<IUnitWork,UnitOfWork>();
+            builder.Services.AddScoped<ISessionRepository, SessionRepository>();
+            builder.Services.AddAutoMapper(x => x.AddProfile(new MappingProfiles()));
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
+            var app = builder.Build();
+            #region Data Seeddd
+            var scope = app.Services.CreateScope();
+            var dbcontext = scope.ServiceProvider.GetRequiredService<GymuUserDbcontext>();
+            var PendingMigrations = dbcontext.Database.GetPendingMigrations();
+            if (PendingMigrations?.Any() ?? false)
+                dbcontext.Database.Migrate();
+            GymDbcontextSeeding.seedData(dbcontext);
+
+            #endregion
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
