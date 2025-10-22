@@ -1,5 +1,5 @@
 ﻿using GymSystemG02BLL.Services.Interfaces;
-using GymSystemG02BLL.Services.ViewModels;
+using GymSystemG02BLL.ViewModels;
 using GymSystemG02DAL.Entities;
 using GymSystemG02DAL.Repositories.Interfaces;
 using System;
@@ -41,7 +41,7 @@ namespace GymSystemG02BLL.Services.Classes
         public PlanViewModel? GetPlanById(int Id)
         {
             var plans = _unitWork.GetRepository<Plan>().GetById( Id);
-            if (plans == null) return [];
+            if (plans == null) return null;
             return new PlanViewModel
             {
                 Id=plans.Id,

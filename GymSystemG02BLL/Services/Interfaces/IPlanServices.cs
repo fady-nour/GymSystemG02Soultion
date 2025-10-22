@@ -1,4 +1,4 @@
-﻿using GymSystemG02BLL.Services.ViewModels;
+﻿using GymSystemG02BLL.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +13,7 @@ namespace GymSystemG02BLL.Services.Interfaces
         PlanViewModel? GetPlanById(int Id);
         UpdatePlanViewModel? GetPlanToUpdate(int Id);
         bool UopdatePlan(int Id, UpdatePlanViewModel updatedPlan);
-        bool TogglePlanStatus(int Id)-;
+        bool TogglePlanStatus(int Id);
 
 
     }

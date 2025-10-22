@@ -1,5 +1,5 @@
 ﻿using GymSystemG02BLL.Services.Interfaces;
-using GymSystemG02BLL.Services.ViewModels;
+using GymSystemG02BLL.ViewModels;
 using GymSystemG02DAL.Entities;
 using GymSystemG02DAL.Entities.Enums;
 using GymSystemG02DAL.Repositories.Interfaces;
@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace GymSystemG02BLL.Services.Classes
 {
-    internal class MemberService : IMemberService
+    public class MemberService : IMemberService
     {
         private readonly IUnitWork _unitWork;
 
@@ -72,7 +72,11 @@ namespace GymSystemG02BLL.Services.Classes
             var MemberShipRepo = _unitWork.GetRepository<Membership>();
             var member = MemberRepo.GetById(MemberId);
             if (member == null) return false;
-            var HasActiveMemberSession = MemberSessionRepo.GetAll(p => p.MemberId == MemberId && p.Session.StartDate > DateTime.Now).Any();
+            //var HasActiveMemberSession = MemberSessionRepo.GetAll(p => p.MemberId == MemberId && p.Session.StartDate > DateTime.Now).Any();
+            var SessionIds = _unitWork.GetRepository<MemberSession>().GetAll(p => p.MemberId == MemberId).Select(e=>e.SessionId);
+
+            var HasActiveMemberSession = _unitWork.GetRepository<Session>().
+                GetAll(p => SessionIds.Contains(p.Id) && p.StartDate > DateTime.Now).Any();
             if (HasActiveMemberSession) return false;
 
             var memberShip= MemberShipRepo.GetAll(p => p.MemberId == MemberId);
@@ -140,16 +144,16 @@ namespace GymSystemG02BLL.Services.Classes
 
     
 
-        public HealthRecord GetHealthRecordDetails(int MemberId)
+        public HealthViewModel GetHealthRecordDetails(int MemberId)
         {
            var MemberHealthRecord=_unitWork.GetRepository
                 <HealthRecord>().GetById(MemberId);
             if (MemberHealthRecord == null) return null;
-            return new HealthRecord
+            return new HealthViewModel
             {
                 BloodType= MemberHealthRecord.BloodType,
-                Weight = MemberHealthRecord.Weight,
-                Hight= MemberHealthRecord.Hight,
+                weight = MemberHealthRecord.Weight,
+                Height= MemberHealthRecord.Hight,
                 Note = MemberHealthRecord.Note
            
             };
@@ -171,13 +175,14 @@ namespace GymSystemG02BLL.Services.Classes
             };
             var ActiveMembership = _unitWork.GetRepository<Membership>().GetAll(p => p.MemberId == MemberId && p.Status == "Active")
                 .FirstOrDefault();
+     
             if (ActiveMembership is not null)
             {
                 Viewmodel.MembershipEndDate = ActiveMembership.EndDate.ToShortDateString();
                 Viewmodel.MembershipStartDate = ActiveMembership.CreatedAt.ToShortDateString();
 
-                var plan = _unitWork.GetRepository<Plan>().GetById(MemberId);
-                Viewmodel.PlaneName = plan.Name;
+                var plan = _unitWork.GetRepository<Plan>().GetById(ActiveMembership.PlanId);
+                Viewmodel.PlaneName = plan?.Name;
 
             }
             return Viewmodel;
@@ -204,7 +209,11 @@ namespace GymSystemG02BLL.Services.Classes
         {
             try
             {
-                if (ISExistEmail(updateMember.Email) || ISExistPhone(updateMember.Phone))
+                //if (ISExistEmail(updateMember.Email) || ISExistPhone(updateMember.Phone))
+                //    return false;
+                var EmailExist = _unitWork.GetRepository<Member>().GetAll(p => p.Email == updateMember.Email && p.Id != MemberId);
+                var  PhoneExist = _unitWork.GetRepository<Member>().GetAll(p => p.Phone == updateMember.Phone && p.Id != MemberId);
+                if (EmailExist.Any() || PhoneExist.Any())
                     return false;
                 var member = _unitWork.GetRepository<Member>().GetById(MemberId);
                 if (member == null) return false;
@@ -216,7 +225,7 @@ namespace GymSystemG02BLL.Services.Classes
                 member.Address.City = updateMember.City;
                 member.UpdatedAt = DateTime.Now;
                 _unitWork.GetRepository<Member>().update(member);
-                    return _unitWork.saveChanges()>0;
+                    return _unitWork.saveChanges() > 0;
             }
             catch (Exception)
             {

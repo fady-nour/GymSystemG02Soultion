@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using GymSystemG02BLL.Services.Interfaces;
-using GymSystemG02BLL.Services.ViewModels.SessionViewModel;
+using GymSystemG02BLL.ViewModels.SessionViewModel;
 using GymSystemG02DAL.Entities;
 using GymSystemG02DAL.Repositories.Interfaces;
 using System;

@@ -46,5 +46,6 @@ namespace GymSystemG02DAL.Repositories.Classes
             _dbcontext.Set<TEntity>().Update(entity);
            
         }
+
     }
 }

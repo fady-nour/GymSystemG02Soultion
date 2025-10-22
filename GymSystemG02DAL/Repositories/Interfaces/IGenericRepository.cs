@@ -16,5 +16,6 @@ namespace GymSystemG02DAL.Repositories.Interfaces
         void  update(TEntity entity);
         void Add(TEntity entity);
 
+
     }
 }

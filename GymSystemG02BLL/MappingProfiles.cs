@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using GymSystemG02BLL.Services.ViewModels.SessionViewModel;
+using GymSystemG02BLL.ViewModels.SessionViewModel;
 using GymSystemG02DAL.Entities;
 using System;
 using System.Collections.Generic;

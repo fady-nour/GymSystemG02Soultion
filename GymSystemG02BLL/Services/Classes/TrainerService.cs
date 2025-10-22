@@ -1,5 +1,5 @@
 ﻿using GymSystemG02BLL.Services.Interfaces;
-using GymSystemG02BLL.Services.ViewModels;
+using GymSystemG02BLL.ViewModels;
 using GymSystemG02DAL.Entities;
 using GymSystemG02DAL.Repositories.Interfaces;
 using System;

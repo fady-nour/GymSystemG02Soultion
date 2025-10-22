@@ -1,4 +1,4 @@
-﻿using GymSystemG02BLL.Services.ViewModels;
+﻿using GymSystemG02BLL.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;

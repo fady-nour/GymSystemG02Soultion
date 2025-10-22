@@ -1,4 +1,4 @@
-﻿using GymSystemG02BLL.Services.ViewModels;
+﻿using GymSystemG02BLL.ViewModels;
 using GymSystemG02DAL.Entities;
 using System;
 using System.Collections.Generic;
@@ -13,8 +13,8 @@ namespace GymSystemG02BLL.Services.Interfaces
         IEnumerable<MemberViewModel> GetAllMembers();
         bool CreateMembers(CreateMemberViewModel createdMember);
         MemberViewModel GetmemberDetails(int Id);
-        HealthRecord GetHealthRecordDetails(int MemberId);
-        MemberToUpdateViewModel GetMemberToUpdate(int MemberId);
+        HealthViewModel GetHealthRecordDetails(int MemberId);
+        MemberToUpdateViewModel? GetMemberToUpdate(int MemberId);
         bool UpdateMember(int MemberId, MemberToUpdateViewModel updateMember);
         bool DeleteMember(int MemberId);
      

@@ -1,4 +1,6 @@
 using GymSystemG02BLL;
+using GymSystemG02BLL.Services.Classes;
+using GymSystemG02BLL.Services.Interfaces;
 using GymSystemG02DAL.Data.Contexts;
 using GymSystemG02DAL.Data.DataSeed;
 using GymSystemG02DAL.Repositories.Classes;
@@ -22,7 +24,7 @@ namespace GymSystemG02PL
             #region Dependency injection 
             builder.Services.AddDbContext<GymuUserDbcontext>(Options => {
                 //Options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
-                Options.UseSqlServer(builder.Configuration.GetSection("ConectionStrings")["DefaultConnection"]);
+                Options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"]);
  
             });
 
@@ -32,6 +34,8 @@ namespace GymSystemG02PL
             builder.Services.AddScoped<IUnitWork,UnitOfWork>();
             builder.Services.AddScoped<ISessionRepository, SessionRepository>();
             builder.Services.AddAutoMapper(x => x.AddProfile(new MappingProfiles()));
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
             var app = builder.Build();
             #region Data Seeddd
             var scope = app.Services.CreateScope();
