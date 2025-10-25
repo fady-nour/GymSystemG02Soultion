@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace GymSystemG02DAL.Entities
 {
-    internal class Trainer:GymUser
+    public class Trainer:GymUser
     {
         //confiqure hiredate
         public Specialites Specialites { get; set; }

@@ -17,7 +17,8 @@ namespace GymSystemG02DAL.Data.Configurations
             builder.HasOne<Member>().WithOne(x=>x.HealthRecord).HasForeignKey<HealthRecord>(p=>p.Id);
             builder.Ignore(p=>p.CreatedAt);
             builder.Ignore(p=>p.UpdatedAt);
-
+            builder.Property(e => e.Hight).HasPrecision(10, 2);
+            builder.Property(e => e.Weight).HasPrecision(10, 2);
         }
     }
 }
