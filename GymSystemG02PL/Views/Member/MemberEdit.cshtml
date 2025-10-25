@@ -10,7 +10,9 @@
                     </div>
                     <div class="card-body text-center">
                         <h2 class="mb-1 text-primary-color">@Model.Name</h2>
-                        <form method="post">
+                        <form asp-action="MemberEdit"
+							  method="post">
+                            <input type="hidden" asp-for="id" />
                             <input hidden readonly asp-for="Name"/>
                             <input hidden readonly asp-for="Photo"/>
                             <div class="mt-4 text-start">

@@ -15,5 +15,7 @@ namespace GymSystemG02BLL.Services.Interfaces
         UpdateSessionViewModel? GetSessionToUpdate(int  SessionId);
         bool UpdateSession(UpdateSessionViewModel updateSession,int Id);
         bool RemoveSession(int SessionId);
+        IEnumerable<TrainerSelectViewModel> GetTrainerForSession();
+        IEnumerable<CategorySelectViewModel> GetCategoryForSession();
     }
 }

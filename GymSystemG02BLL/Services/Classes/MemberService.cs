@@ -196,6 +196,7 @@ namespace GymSystemG02BLL.Services.Classes
             if (member == null) return null;
             return new MemberToUpdateViewModel()
             { BuildingNumbers = member.Address.BuildingNumber,
+                id = member.Id,
                 City = member.Address.City,
                 Street = member.Address.Street,
                 Email = member.Email,

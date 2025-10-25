@@ -18,6 +18,9 @@ namespace GymSystemG02BLL
                 .ForMember(dest=>dest.AvaliableSlot,options=>options.Ignore());
             CreateMap<CreateSessionViewModel, Session>();
             CreateMap<UpdateSessionViewModel, Session>().ReverseMap();
+            CreateMap<Trainer, TrainerSelectViewModel>();
+            CreateMap<Category, CategorySelectViewModel>()
+                .ForMember(d=>d.Name,p=>p.MapFrom(p=>p.CategoryName));
            
         }
 

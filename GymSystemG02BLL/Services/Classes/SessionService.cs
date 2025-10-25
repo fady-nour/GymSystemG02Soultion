@@ -45,7 +45,7 @@ namespace GymSystemG02BLL.Services.Classes
         public IEnumerable<SessionViewModel> GetAllSessions()
         {
             var sessions = _unitWork.SessionRepository.GetAllSessionWithTrainerAndCategory();
-            if (sessions.Any()) return [];
+            if (!sessions.Any()) return [];
             return sessions.Select(s => new SessionViewModel
             {
                 Id = s.Id,
@@ -97,7 +97,7 @@ namespace GymSystemG02BLL.Services.Classes
                 if (!IsTrainerExist(updateSession.TrainerId)) return false;
                 if (!IsDateTimeVAlid(updateSession.StartDate, updateSession.EndDate)) return false;
 
-                mapper.Map(UpdateSession, session);
+                mapper.Map(updateSession, session);
                 session!.UpdatedAt = DateTime.Now;
                 _unitWork.SessionRepository.update(session);
                 return _unitWork.saveChanges() > 0;
@@ -135,6 +135,18 @@ namespace GymSystemG02BLL.Services.Classes
             }
 
         }
+        public IEnumerable<TrainerSelectViewModel> GetTrainerForSession()
+        {
+            var trainers = _unitWork.GetRepository<Trainer>().GetAll();
+            return mapper.Map<IEnumerable<TrainerSelectViewModel>>(trainers);
+        }
+
+        public IEnumerable<CategorySelectViewModel> GetCategoryForSession()
+        {
+            var trainers = _unitWork.GetRepository<Category>().GetAll();
+            return mapper.Map<IEnumerable<CategorySelectViewModel>>(trainers);
+        }
+
         #region HelpeMethod
 
         private bool IsTrainerExist(int TrainerId)
@@ -166,7 +178,7 @@ namespace GymSystemG02BLL.Services.Classes
         private bool IsSessionAvaliableForDelete(Session session)
         {
             if (session == null) return false;
-            if (session.EndDate < DateTime.Now) return false;
+            //if (session.EndDate < DateTime.Now) return false;
             if (session.StartDate > DateTime.Now) return false;
             if (session.StartDate <= DateTime.Now && session.EndDate > DateTime.Now) return false;
             var ActiveBooking = _unitWork.SessionRepository.GetCountOfBokedSlots(session.Id) > 0;
@@ -174,7 +186,8 @@ namespace GymSystemG02BLL.Services.Classes
             return true;
         }
 
-     
+       
+
         #endregion
 
 

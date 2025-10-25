@@ -9,6 +9,7 @@ namespace GymSystemG02BLL.ViewModels
 {
     public class MemberToUpdateViewModel
     {
+        public int id { get; set; }
    
         public string Photo { get; set; }
         public string Name { get; set; }

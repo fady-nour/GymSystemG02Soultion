@@ -36,6 +36,9 @@ namespace GymSystemG02PL
             builder.Services.AddAutoMapper(x => x.AddProfile(new MappingProfiles()));
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
+            builder.Services.AddScoped<IAnalysticsService,AnalysticsService>();
+            builder.Services.AddScoped<IPlanServices, PlanService>();
+            builder.Services.AddScoped<ISessionService, SessionService>();
             var app = builder.Build();
             #region Data Seeddd
             var scope = app.Services.CreateScope();
