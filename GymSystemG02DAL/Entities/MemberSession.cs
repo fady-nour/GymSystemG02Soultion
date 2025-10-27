@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace GymSystemG02DAL.Entities
 {
-    internal class MemberSession:BaseEntity
+    public class MemberSession:BaseEntity
     {
         public int MemberId { get; set; }
         public int SessionId { get; set; }

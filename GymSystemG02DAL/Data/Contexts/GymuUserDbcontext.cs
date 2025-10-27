@@ -9,12 +9,16 @@ using System.Threading.Tasks;
 
 namespace GymSystemG02DAL.Data.Contexts
 {
-    internal class GymuUserDbcontext :DbContext
+    public class GymuUserDbcontext :DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public GymuUserDbcontext(DbContextOptions<GymuUserDbcontext> options): base(options) 
         {
-            optionsBuilder.UseSqlServer("Data Source=FADYNOUR\\SQLEXPRESS2022;Database=GymUserG02;Integrated Security=True;TrustServerCertificate=True;");
-        }
+
+        }   
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+        //    optionsBuilder.UseSqlServer("Data Source=FADYNOUR\\SQLEXPRESS2022;Database=GymUserG02;Integrated Security=True;TrustServerCertificate=True;");
+        //}
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
            modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
