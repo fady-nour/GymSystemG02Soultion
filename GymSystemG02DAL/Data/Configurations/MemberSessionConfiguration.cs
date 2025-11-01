@@ -14,6 +14,7 @@ namespace GymSystemG02DAL.Data.Configurations
         public void Configure(EntityTypeBuilder<MemberSession> builder)
         {
             builder.Property(p => p.CreatedAt).HasColumnName("BookinDate").HasDefaultValueSql("GetDate()");
+            builder.Property(p => p.UpdatedAt).IsRequired(false);
             builder.HasKey(p => new { p.SessionId, p.MemberId });
             builder.Ignore(p => p.Id);
         }

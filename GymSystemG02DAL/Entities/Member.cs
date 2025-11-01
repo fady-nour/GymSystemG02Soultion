@@ -6,11 +6,11 @@ using System.Threading.Tasks;
 
 namespace GymSystemG02DAL.Entities
 {
-    internal class Member : GymUser
+    public class Member : GymUser
     {
         //because exit created at in base entity  and member inherit from gym user
         //and gym user inherit from nase entity in confiqure change collumname into ioin data
-        public string? Photo { get; set; }
+        public string Photo { get; set; } = null!;
         #region 1:1 relationship
        public HealthRecord HealthRecord { get; set; }
 

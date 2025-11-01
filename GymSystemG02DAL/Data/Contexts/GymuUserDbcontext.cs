@@ -1,4 +1,6 @@
 ﻿using GymSystemG02DAL.Entities;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -9,16 +11,32 @@ using System.Threading.Tasks;
 
 namespace GymSystemG02DAL.Data.Contexts
 {
-    internal class GymuUserDbcontext :DbContext
+    public class GymuUserDbcontext :IdentityDbContext<ApplicationUser>
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public GymuUserDbcontext(DbContextOptions<GymuUserDbcontext> options): base(options) 
         {
-            optionsBuilder.UseSqlServer("Data Source=FADYNOUR\\SQLEXPRESS2022;Database=GymUserG02;Integrated Security=True;TrustServerCertificate=True;");
-        }
+
+        }   
+      
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
            modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+            modelBuilder.Entity<ApplicationUser>(All =>
+            {
+                All.Property(p => p.FirstName)
+                               .HasColumnType("varchar")
+                                .HasMaxLength(50);
+                All.Property(p => p.LastName)
+                                .HasColumnType("varchar")
+                                .HasMaxLength(50);
+
+
+            });
         }
+        //public DbSet<ApplicationUser> Users{ get; set; }
+        //public DbSet<IdentityRole> Roles{ get; set; }
+        //public DbSet<IdentityUserRole<string>> UserRoles{ get; set; }
         public DbSet<Member> Members { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Trainer> Trainers { get; set; }

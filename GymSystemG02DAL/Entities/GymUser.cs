@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace GymSystemG02DAL.Entities
 {
 
-    internal class GymUser:BaseEntity
+    public abstract class GymUser:BaseEntity
     {
         public string Name { get; set; } = null!;
         public string Email { get; set; } = null!;
@@ -20,10 +20,12 @@ namespace GymSystemG02DAL.Entities
 
         }
     [Owned]
-    class Address()
+    public class Address()
     {
         public int BuildingNumber { get; set; }
         public string Street { get; set; } = null!;
         public string City { get; set; } = null!;
+
+       
     }
 }
