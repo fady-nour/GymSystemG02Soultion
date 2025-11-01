@@ -246,8 +246,6 @@ namespace GymSystemG02BLL.Services.Classes
         private bool ISExistPhone(string phone)
         {
 
-            return _unitWork.GetRepository<Member>().GetAll(p=>p.Email==phone).Any();
-        }
 
 
 
