@@ -2,6 +2,9 @@
 @model IEnumerable<TrainerViewModel>
 @{
     Layout = "_Layout";
+   
+    ViewData["Title"]= "Trainers";
+
 
 }
 @* <div id="Alert" class="alert alert-success alert-dismissible fade show">
@@ -27,8 +30,8 @@
             <i class="bi bi-plus-lg me-2"></i>Add Trainer
         </a>
     </header>
-    @if (Model is not null && Model.Any())
-    {
+@if (Model is not null && Model.Any())
+{
 
         <div class="table-responsive" style="overflow: visible;">
             <table class="table table-borderless">
@@ -55,15 +58,16 @@
                             <td class="action position-relative">
                                 <div class="dropdown">
                                     <button class="btn btn-link p-0 border-0" type="button"
-                                    id="dropdownMenuButton-@trainer.Id" data-bs-toggle="dropdown"
-                                    aria-expanded="false">
+                                            id="dropdownMenuButton-@trainer.Id" data-bs-toggle="dropdown"
+                                            aria-expanded="false">
                                         <img src="./images/action dots.jpg" alt="action icon" />
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-start"
-                                    aria-labelledby="dropdownMenuButton-@trainer.Id">
+                                        aria-labelledby="dropdownMenuButton-@trainer.Id">
+                                        {{@trainer.Id}}
                                         <li>
-											<a asp-controller="Trainer" asp-action="Details" asp-route-id="@trainer.Id"
-                                            class="dropdown-item d-flex align-items-center gap-3">
+                                            <a asp-controller="Trainer" asp-action="Details" asp-route-id="@trainer.Id"
+                                               class="dropdown-item d-flex align-items-center gap-3">
                                                 <i class="bi bi-eye text-primary-color"></i>
                                                 <span>View Details</span>
                                             </a>
@@ -73,7 +77,7 @@
                                         </li>
                                         <li>
                                             <a asp-controller="Trainer" asp-action="TrainerEdit" asp-route-id="@trainer.Id"
-                                            class="dropdown-item d-flex align-items-center gap-3">
+                                               class="dropdown-item d-flex align-items-center gap-3">
                                                 <i class="bi bi-pencil text-primary-color"></i>
                                                 <span>Edit Details</span>
                                             </a>
@@ -83,7 +87,7 @@
                                         </li>
                                         <li>
                                             <a asp-controller="Trainer" asp-action="Delete" asp-route-id="@trainer.Id"
-                                            class="dropdown-item d-flex align-items-center gap-3 text-danger">
+                                               class="dropdown-item d-flex align-items-center gap-3 text-danger">
                                                 <i class="bi bi-trash"></i>
                                                 <span>Delete</span>
                                             </a>
@@ -96,9 +100,9 @@
                 </tbody>
             </table>
         </div>
-    }
-    else
-    {
+}
+else
+{
 
         <div class="text-center py-5">
             <i class="bi bi-person-workspace display-1 text-muted"></i>
@@ -106,8 +110,8 @@
             <p class="text-muted">Add your first trainer to get started</p>
         </div>
 
-     
-    }
+
+}
 @section Scripts {
         <partial name="_AlertBoxScripts" />
 }

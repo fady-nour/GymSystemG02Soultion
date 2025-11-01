@@ -1,4 +1,5 @@
-﻿using GymSystemG02BLL.Services.Interfaces;
+﻿using GymSystemG02BLL.Services.AttachmentService;
+using GymSystemG02BLL.Services.Interfaces;
 using GymSystemG02BLL.ViewModels;
 using GymSystemG02DAL.Entities;
 using GymSystemG02DAL.Entities.Enums;
@@ -14,10 +15,12 @@ namespace GymSystemG02BLL.Services.Classes
     public class MemberService : IMemberService
     {
         private readonly IUnitWork _unitWork;
+        private readonly IAttachmentService _attachmentService;
 
-        public MemberService(IUnitWork unitWork)
+        public MemberService(IUnitWork unitWork ,IAttachmentService attachmentService)
         {
            _unitWork = unitWork;
+            _attachmentService = attachmentService;
         }
 
         #region MEmberService
@@ -29,8 +32,15 @@ namespace GymSystemG02BLL.Services.Classes
             {
                 if (ISExistEmail(createdMember.Email) || ISExistPhone(createdMember.Phone))
                     return false;
+                var photoName=_attachmentService.Upload("member",createdMember.PhotoFile);
+                if(string.IsNullOrEmpty(photoName)) return false;
+
+
+
+
                 var member = new Member()
                 {
+                  
                     Name = createdMember.Name,
                     Email = createdMember.Email,
                     Phone = createdMember.Phone,
@@ -55,8 +65,15 @@ namespace GymSystemG02BLL.Services.Classes
 
 
                 };
+                member.Photo = photoName;
                 _unitWork.GetRepository<Member>().Add(member);
-                return _unitWork.saveChanges() > 0;
+                var iscreated= _unitWork.saveChanges() > 0;
+                if (!iscreated)
+                {
+                    _attachmentService.Delete(photoName, "member");
+                    return false;
+                }
+                return iscreated;
             }
             catch (Exception)
             {
@@ -73,7 +90,8 @@ namespace GymSystemG02BLL.Services.Classes
             var member = MemberRepo.GetById(MemberId);
             if (member == null) return false;
             //var HasActiveMemberSession = MemberSessionRepo.GetAll(p => p.MemberId == MemberId && p.Session.StartDate > DateTime.Now).Any();
-            var SessionIds = _unitWork.GetRepository<MemberSession>().GetAll(p => p.MemberId == MemberId).Select(e=>e.SessionId);
+            var SessionIds = _unitWork.GetRepository<MemberSession>().GetAll(p => p.MemberId == MemberId).Select(e => e.SessionId);
+
 
             var HasActiveMemberSession = _unitWork.GetRepository<Session>().
                 GetAll(p => SessionIds.Contains(p.Id) && p.StartDate > DateTime.Now).Any();
@@ -90,7 +108,14 @@ namespace GymSystemG02BLL.Services.Classes
                     }
                 }
                 MemberRepo.Delete(member);
-              return    _unitWork.saveChanges() > 0;
+              var isDeleted=  _unitWork.saveChanges() > 0;
+                if (isDeleted)
+                {
+                    _attachmentService.Delete(member.Photo, "member");
+                   
+                }
+                return isDeleted;
+                
             }
 
             catch (Exception)
@@ -245,6 +270,8 @@ namespace GymSystemG02BLL.Services.Classes
         }
         private bool ISExistPhone(string phone)
         {
+            return _unitWork.GetRepository<Member>().GetAll(p => p.Phone == phone).Any();
+        }
 
 
 

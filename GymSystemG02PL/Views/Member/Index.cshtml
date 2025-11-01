@@ -1,7 +1,7 @@
 ﻿@model IEnumerable<MemberViewModel>
 
 @{
-    Layout = "_Layout";
+    ViewData["Title"]= "Members";
 
 }
 @if (@TempData["SuccsessMessage"] is not null)
@@ -48,8 +48,15 @@
                                     <tr>
                                         <td>
                                             <span class="avatar">
-                                                <img src="~/images/User.jpg" alt="Default Avatar" class="rounded-circle"
+                                    @if (string.IsNullOrEmpty(member.Photo)){
+                                    
+                                    <img src="~/images/ss.png alt="Default Avatar" class="rounded-circle"
                                                      style="width: 40px; height: 40px;" />
+                                        
+                                    }else{
+                                    <img src="~/images/member/@member.Photo" alt="Default Avatar" class="rounded-circle"
+                                         style="width: 40px; height: 40px;" />
+                                    }
                                             </span>
                                         </td>
                                         <td><span>@member.Name</span></td>

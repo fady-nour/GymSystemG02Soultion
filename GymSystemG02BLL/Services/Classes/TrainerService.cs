@@ -45,6 +45,7 @@ namespace GymSystemG02BLL.Services.Classes
             if (trainers is null) return null;
             var trainerviewmodels = trainers.Select(x => new TrainerViewModel
             {
+                Id = x.Id,
                 Name = x.Name,
                 Email = x.Email,
                 Phone = x.Phone,
@@ -100,6 +101,7 @@ namespace GymSystemG02BLL.Services.Classes
             if (trainer == null) return null;
             var trainerviewmodel = new TrainerViewModel()
             {
+                
                 Name = trainer.Name,
                 Specialites = trainer.Specialites.ToString(),
                 Email = trainer.Email,
@@ -164,12 +166,12 @@ namespace GymSystemG02BLL.Services.Classes
         private bool ISExistEmail(string email)
         {
 
-            return _unitWork.GetRepository<Member>().GetAll(p => p.Email == email).Any();
+            return _unitWork.GetRepository<Trainer>().GetAll(p => p.Email == email).Any();
         }
         private bool ISExistPhone(string phone)
         {
 
-            return _unitWork.GetRepository<Member>().GetAll(p => p.Email == phone).Any();
+            return _unitWork.GetRepository<Trainer>().GetAll(p => p.Phone == phone).Any();
         }
 
 

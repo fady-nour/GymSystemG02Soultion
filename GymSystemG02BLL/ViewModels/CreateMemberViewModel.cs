@@ -1,5 +1,6 @@
 ﻿using GymSystemG02DAL.Entities;
 using GymSystemG02DAL.Entities.Enums;
+using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -11,6 +12,9 @@ namespace GymSystemG02BLL.ViewModels
 {
     public class CreateMemberViewModel
     {
+        [Required(ErrorMessage = "Photo is required")]
+        [Display(Name = "ProfilePhoto")]
+        public IFormFile PhotoFile { get; set; } = null!;
         [Required(ErrorMessage ="Name is required")]
         [StringLength(50,MinimumLength =2,ErrorMessage ="Name Must Between 2 and 50 Chars !")]
         [RegularExpression(@"^[A-Za-z\s]+$",ErrorMessage ="Name Can Contain Only letter !")]

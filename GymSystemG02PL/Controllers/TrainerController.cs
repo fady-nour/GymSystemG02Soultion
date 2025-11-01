@@ -1,10 +1,12 @@
 ﻿using GymSystemG02BLL.Services.Classes;
 using GymSystemG02BLL.Services.Interfaces;
 using GymSystemG02BLL.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymSystemG02PL.Controllers
 {
+    [Authorize(Roles ="SuperAdmin")]
     public class TrainerController : Controller
     {
         private readonly ITrainerService _trainerService;
